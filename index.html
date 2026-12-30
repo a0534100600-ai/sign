@@ -16,7 +16,7 @@ button,input{font:inherit;color:inherit}
 header{padding:16px 0 4px;color:var(--mute);font-size:14px}
 h1{font-size:28px;line-height:1.15;margin:14px 0 4px}
 .lead{margin:0 0 18px;color:var(--mute)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 18px;padding:0;list-style:none}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 18px;padding:0;list-style:none}
 .steps li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--mute);text-align:center;position:relative;line-height:1.25}
 .steps li::after{content:"";position:absolute;top:15px;left:-50%;width:100%;height:2px;background:var(--line)}.steps li:last-child::after{display:none}
 .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-weight:700;z-index:1}
@@ -24,15 +24,25 @@ h1{font-size:28px;line-height:1.15;margin:14px 0 4px}
 .steps li.done{color:var(--ink)}.steps li.done .dot{background:var(--blue);border-color:var(--blue);color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
 .card h2{font-size:18px;margin:0 0 4px}.card .sub{margin:0 0 12px;font-size:14px;color:var(--mute)}
-.pick{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border:1.5px dashed var(--blue);border-radius:12px;background:var(--blue2);color:var(--blue);font-weight:700;cursor:pointer}
+.pick{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:12px;background:var(--blue);color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.pick:focus-within{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
 .pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .slot{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.slot:first-of-type{border-top:0}
 .slot .mk{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;border:2px solid var(--line);color:var(--mute)}
 .slot.ok .mk{background:var(--green);border-color:var(--green);color:#fff}
+.slot>span:nth-child(2){flex:1}
+.slot b{font-weight:500}
+.tag{display:inline-block;padding:0 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--blue);color:#fff;margin-inline-start:6px;white-space:nowrap}
+.tag.opt{background:var(--bg);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.mini{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap}
+.mini input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.mini:focus-within{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);border-radius:6px}
+.count{margin:14px 0 0;font-weight:700}.count.ok{color:var(--green)}
 .slot small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
 .prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 4px}.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .2s}
 .msg{border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:15px;background:var(--warn);border:1px solid #f5c26b}
 .msg.bad{background:#fdecea;border-color:#f3b0a8}
+.msg div+div{margin-top:12px}
 .msg ul{margin:6px 0 0;padding-inline-start:20px}
 .doc{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;text-align:start;cursor:pointer;min-height:64px}.doc:first-of-type{border-top:0}
 .thumb{width:40px;height:52px;flex:none;border:1px solid var(--line);border-radius:4px;background:#fff center/cover no-repeat}
@@ -76,32 +86,39 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 
   <section id="form">
     <h1>שלום,</h1>
-    <p class="lead">כאן חותמים על מסמכי עסקת הליסינג. החתימה נכנסת לבד לכל המקומות הנדרשים.</p>
+    <p class="lead">כאן חותמים על מסמכי עסקת הליסינג שקיבלתם במייל. עוברים על 5 צעדים קצרים לפי הסדר, והחתימה נכנסת לבד לכל המקומות הנדרשים.</p>
     <ol class="steps" id="steps">
-      <li><span class="dot">1</span>העלאת המסמכים</li><li><span class="dot">2</span>קריאה</li><li><span class="dot">3</span>כתובת מייל</li><li><span class="dot">4</span>חתימה</li>
+      <li><span class="dot">1</span>הורדה מהמייל</li><li><span class="dot">2</span>העלאה כאן</li><li><span class="dot">3</span>קריאה</li><li><span class="dot">4</span>כתובת מייל</li><li><span class="dot">5</span>חתימה</li>
     </ol>
 
     <div class="card">
-      <h2>העלאת המסמכים</h2>
-      <p class="sub">בחרו את שלושת קובצי ה-PDF שקיבלתם מהיועץ. אפשר לבחור את כולם יחד.</p>
-      <label class="pick"><span id="pickTxt">בחירת קבצים</span><input type="file" id="files" accept="application/pdf,.pdf" multiple aria-label="בחירת קובצי PDF"></label>
+      <h2>1. הורידו את המסמכים מהמייל</h2>
+      <p class="sub">פתחו את המייל שקיבלתם מהיועץ והורידו לטלפון את <b>כל</b> המסמכים המצורפים. לא צריך למיין אותם ולא לבחור ביניהם.</p>
+      <button class="btn ghost" id="gotDocs" type="button">הורדתי, אפשר להמשיך</button>
+    </div>
+
+    <div class="card" id="upCard">
+      <h2>2. העלו את כל המסמכים יחד</h2>
+      <p class="sub">לחצו על הכפתור וסמנו את כל הקבצים שהורדתם. כל מסמך ייכנס לבד למקום שלו, ומה שלא צריך לא יצורף.</p>
+      <label class="pick"><span id="pickTxt">בחירת כל הקבצים</span><input type="file" id="files" accept="application/pdf,.pdf" multiple aria-label="בחירת קובצי PDF"></label>
       <div class="prog" id="prog" hidden><i id="bar"></i></div>
       <p class="need" id="progTxt" hidden></p>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="msg" id="upMsg" role="status" hidden></div>
       <div id="slots" style="margin-top:8px"></div>
-      <div class="msg" id="upMsg" hidden></div>
     </div>
 
     <div id="rest" hidden>
-      <div class="card"><h2>המסמכים שלך</h2><p class="sub">לחיצה על מסמך פותחת אותו לקריאה. המקומות שבהם תיכנס החתימה מסומנים בצהוב.</p><div id="docs"></div></div>
+      <div class="card"><h2>3. קראו כל מסמך</h2><p class="sub">לחיצה על מסמך פותחת אותו לקריאה. המקומות שבהם תיכנס החתימה מסומנים בצהוב.</p><div id="docs"></div></div>
       <div class="card">
-        <h2>קבלת חשבוניות במייל</h2>
+        <h2>4. קבלת חשבוניות במייל</h2>
         <label class="chk"><input type="checkbox" id="mailOk" checked><span>אני מאשר/ת שחשבוניות יישלחו אליי <b>בדואר אלקטרוני בלבד</b></span></label>
         <label class="f" for="mail">כתובת מייל</label>
         <input class="t" type="email" id="mail" inputmode="email" autocomplete="email" placeholder="name@gmail.com">
         <p class="err" id="mailErr" hidden>כתובת המייל לא נראית תקינה. כדאי לבדוק שוב.</p>
       </div>
       <div class="card">
-        <h2>החתימה שלך</h2><p class="sub">החתימה תיכנס אוטומטית בכל המקומות הנדרשים במסמכים.</p>
+        <h2>5. חתמו פעם אחת</h2><p class="sub">החתימה תיכנס אוטומטית בכל המקומות הנדרשים במסמכים.</p>
         <div class="pad"><div class="base"></div><div class="ph" id="ph">חתמו כאן עם האצבע</div><canvas id="cv"></canvas></div>
         <div class="row"><span id="sigState">עדיין לא נחתם</span><button class="link" id="clear" type="button">ניקוי וחתימה מחדש</button></div>
       </div>
@@ -140,22 +157,34 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KINDS=[{k:'a',name:'הסכם ליסינג'},{k:'b',name:"נספח א' – הזמנת רכב"},{k:'c',name:'נספח טיפולים'}];
+const KINDS=[{k:'a',name:'הסכם ליסינג'},{k:'b',name:"נספח א' – הזמנת רכב"},{k:'c',name:'נספח טיפולים'},{k:'e',name:'נספח רכב חשמלי או פלאג-אין',opt:true}];
+const MUST=KINDS.filter(x=>!x.opt);
 const D={};            // k -> {name,file,bytes,pages:[{url,W,H,ox,oy,spots}],flags}
-const C={read:new Set(),signed:false,sigUrl:'',pdfUrl:'',pdfFile:null,signedPages:null};
+const C={read:new Set(),got:false,signed:false,sigUrl:'',pdfUrl:'',pdfFile:null,signedPages:null};
 const pagesTxt=n=>n===1?'עמוד 1':n+' עמודים';
-const ready=()=>KINDS.every(x=>D[x.k]&&D[x.k].ok);
+const ready=()=>MUST.every(x=>D[x.k]&&D[x.k].ok);
 
 /* ---------- upload & recognise ---------- */
 function renderSlots(){
-  $('slots').innerHTML=KINDS.map(x=>{const d=D[x.k];return `<div class="slot ${d&&d.ok?'ok':''}"><span class="mk">${d&&d.ok?'✓':''}</span><span><b>${x.name}</b><small>${d?esc(d.file)+' · '+pagesTxt(d.pages.length):'עדיין לא הועלה'}</small></span></div>`}).join('');
-  $('pickTxt').textContent=Object.keys(D).length?'הוספה או החלפה של קבצים':'בחירת קבצים';
+  $('slots').innerHTML=KINDS.map(x=>{const d=D[x.k],ok=d&&d.ok;
+    const tag=x.opt?'<span class="tag opt">לא חובה</span>':ok?'':'<span class="tag">חובה</span>';
+    const info=d?`<bdi>${esc(d.file)}</bdi> · `+pagesTxt(d.pages.length)+(x.opt?'. מצורף לקובץ בלי חתימה.':''):x.opt?'רק למי שיש רכב חשמלי או פלאג-אין. אין לכם? דלגו.':'עדיין לא הועלה';
+    const act=!x.opt?'':d?`<button class="mini link" type="button" data-del="${x.k}">הסרה</button>`:`<label class="mini">העלאה<input type="file" data-one="${x.k}" accept="application/pdf,.pdf" aria-label="העלאת ${x.name}"></label>`;
+    return `<div class="slot ${ok?'ok':''}"><span class="mk">${ok?'✓':''}</span><span><b>${x.name}</b>${tag}<small>${info}</small></span>${act}</div>`}).join('');
+  $('pickTxt').textContent=Object.keys(D).length?'הוספה או החלפה של קבצים':'בחירת כל הקבצים';
+  const n=MUST.filter(x=>D[x.k]&&D[x.k].ok).length;
+  $('count').textContent=ready()?'✓ כל מסמכי החובה הועלו':`הועלו ${n} מתוך ${MUST.length} מסמכי חובה`;
+  $('count').className=ready()?'count ok':'count';
 }
-function kindOf(allText,count){
+function kindOf(allText,count,fname){
   const has=q=>allText.some(t=>t.includes(q));
   if(count>=5&&has('חתימת הלקוח'))return 'a';
+  // The electric annex goes by its file name first, because its signature line may read like the maintenance annex's.
+  const n=fname.normalize('NFC');
+  if(/חשמל|פלאג|פלג.?אין/.test(n)&&!/הזמנ|טיפול|הסכם/.test(n))return 'e';
   if(has('חתימת לקוח'))return 'c';
   if(has('על החתום'))return 'b';
+  if(has('פלאג'))return 'e';
   return null;
 }
 async function readFile(file,onPage){
@@ -178,33 +207,43 @@ function placeSpots(k,raw){
   const flags={},missing=[];
   const pages=raw.map((p,i)=>{const r=detectSpots(k,p.items);Object.keys(r.flags).forEach(f=>flags[f]=(flags[f]||0)+1);if(k==='a'&&!r.flags.bottom)missing.push(`עמוד ${i+1}: השורה "חתימת הלקוח"`);return {url:p.url,W:p.W,H:p.H,ox:p.ox,oy:p.oy,spots:r.spots}});
   if(k==='a'){if(!flags.mail19||!flags.sig19)missing.push('העמוד עם סעיף "כתובת דואר אלקטרוני"');if(!flags.invoices)missing.push('העמוד "קבלת חשבוניות בדואר אלקטרוני"')}
-  if(k!=='a'&&!flags.signed)missing.push('מקום החתימה של הלקוח');
+  if((k==='b'||k==='c')&&!flags.signed)missing.push('מקום החתימה של הלקוח');
   return {pages,missing};
 }
-$('files').addEventListener('change',async e=>{
-  const files=[...e.target.files].filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));e.target.value='';
-  if(!files.length)return;
+async function takeFiles(list,force){
+  const files=list.filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)),notPdf=list.filter(f=>!files.includes(f)).map(f=>f.name);
+  if(!list.length)return;
   $('upMsg').hidden=true;$('prog').hidden=$('progTxt').hidden=false;$('bar').style.width='0';$('go').disabled=true;
-  const unknown=[],bad=[];let done=0,total=files.length*3;
+  const unknown=[],broken=[],dup=[],seen={},bad=[];let done=0,total=files.length*3;
   for(const f of files){
     $('progTxt').textContent=`קורא את ${f.name}…`;
     try{
       const r=await readFile(f,()=>{done++;$('bar').style.width=Math.min(100,done/total*100)+'%'});
-      const k=kindOf(r.all,r.count);
+      const k=force||kindOf(r.all,r.count,f.name);
       if(!k){unknown.push(f.name);continue}
+      if(seen[k]){dup.push({name:KINDS.find(x=>x.k===k).name,used:seen[k],left:f.name});continue}
+      seen[k]=f.name;
       const {pages,missing}=placeSpots(k,r.raw);
       D[k]={file:f.name,bytes:r.bytes,pages,ok:!missing.length};
       if(missing.length)bad.push({name:KINDS.find(x=>x.k===k).name,missing});
       C.read.delete(k);
-    }catch(err){unknown.push(f.name)}
+    }catch(err){broken.push(f.name)}
   }
   $('prog').hidden=$('progTxt').hidden=true;
   const parts=[];
-  if(unknown.length)parts.push(`<b>הקבצים האלה לא זוהו כמסמכי חתימה:</b><ul>${unknown.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`);
+  const ul=l=>`<ul>${l.map(n=>`<li><bdi>${esc(n)}</bdi></li>`).join('')}</ul>`;
+  if(unknown.length)parts.push(ready()?`<b>הקבצים האלה לא צורפו:</b>${ul(unknown)}הם לא ממסמכי החובה, אפשר להמשיך.${D.e?'':' יש לכם רכב חשמלי או פלאג-אין? העלו את הנספח שלו בשורה "לא חובה".'}`:`<b>הקבצים האלה לא זוהו כמסמכי חתימה:</b>${ul(unknown)}בדקו ברשימה למטה איזה מסמך חובה עדיין חסר.`);
+  if(notPdf.length)parts.push(`<b>אפשר להעלות רק קובצי PDF:</b>${ul(notPdf)}`);
+  if(broken.length)parts.push(`<b>לא הצלחנו לפתוח את הקבצים האלה:</b>${ul(broken)}נסו להוריד אותם שוב מהמייל.`);
+  dup.forEach(x=>parts.push(`<b>שני קבצים זוהו כ${esc(x.name)}:</b><ul><li>צורף: ${esc(x.used)}</li><li>לא צורף: ${esc(x.left)}</li></ul>אם צריך להיות הפוך, בחרו שוב רק את הקובץ הנכון.`));
   bad.forEach(b=>parts.push(`<b>ב${esc(b.name)} לא נמצאו כל מקומות החתימה:</b><ul>${b.missing.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>כדאי לפנות ליועץ שלכם.`));
-  if(parts.length){$('upMsg').innerHTML=parts.join('');$('upMsg').className='msg'+(bad.length?' bad':'');$('upMsg').hidden=false}
+  if(parts.length){$('upMsg').innerHTML=parts.map(p=>`<div>${p}</div>`).join('');$('upMsg').className='msg'+(bad.length?' bad':'');$('upMsg').hidden=false}
   renderSlots();renderDocs();update();
-});
+}
+$('files').addEventListener('change',e=>{const l=[...e.target.files];e.target.value='';takeFiles(l)});
+$('slots').addEventListener('change',e=>{const k=e.target.dataset.one;if(k)takeFiles([...e.target.files],k)});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;delete D[b.dataset.del];C.read.delete(b.dataset.del);renderSlots();renderDocs();update()});
+$('gotDocs').addEventListener('click',()=>{C.got=true;update();$('upCard').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 
 /* ---------- reading ---------- */
 function renderDocs(){
@@ -231,10 +270,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('viewer').hidden
 const mailEl=$('mail'),mailOk=$('mailOk'),agree=$('agree');
 const validMail=()=>/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(mailEl.value.trim());
 function update(){
-  const s1=ready(),s2=s1&&C.read.size===3,s3=mailOk.checked&&validMail(),s4=C.signed,flags=[s1,s2,s3,s4],cur=flags.indexOf(false)+1||5;
+  const s1=ready(),s2=s1&&KINDS.every(x=>!D[x.k]||C.read.has(x.k)),s3=mailOk.checked&&validMail(),s4=C.signed,flags=[C.got||s1,s1,s2,s3,s4],cur=flags.indexOf(false)+1||5;
   [...$('steps').children].forEach((li,i)=>{li.className=flags[i]?'done':i+1===cur?'cur':'';li.querySelector('.dot').textContent=flags[i]?'✓':i+1});
   const miss=[];
-  if(!s1)miss.push('להעלות את שלושת המסמכים');
+  if(!s1)miss.push('להעלות את '+MUST.filter(x=>!(D[x.k]&&D[x.k].ok)).map(x=>x.name).join(', '));
   else{if(!s2)miss.push('לפתוח ולקרוא את כל המסמכים');if(!s3)miss.push('לאשר ולמלא כתובת מייל תקינה');if(!s4)miss.push('לחתום');if(!agree.checked)miss.push('לסמן שקראתם ומסכימים')}
   $('go').disabled=miss.length>0;$('need').textContent=miss.length?'נשאר: '+miss.join(', '):'';$('sigState').textContent=C.signed?'✓ נחתם':'עדיין לא נחתם';
 }
@@ -260,7 +299,8 @@ async function buildPdf(mail){
   const bin=atob(C.sigUrl.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
   const png=await out.embedPng(u8);
   for(const x of KINDS){
-    const d=D[x.k],src=await PDFDocument.load(d.bytes,{ignoreEncryption:true});
+    const d=D[x.k];if(!d)continue;
+    const src=await PDFDocument.load(d.bytes,{ignoreEncryption:true});
     const copied=await out.copyPages(src,src.getPageIndices());
     copied.forEach((pg,i)=>{out.addPage(pg);const P=d.pages[i];
       for(const s of P.spots){const [x0,y0,x1,y1]=s.r,bx=P.ox+x0,by=P.oy+P.H-y1,w=x1-x0,h=y1-y0;
